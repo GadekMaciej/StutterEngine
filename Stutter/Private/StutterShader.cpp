@@ -1,9 +1,11 @@
-#include "../Public/StutterShader.h"
+#include "StutterShader.h"
 
 #include <fstream>
 #include <iostream>
 #include <sstream>
 #include <tuple>
+#include "StutterMacros.h"
+#include "glm/gtc/type_ptr.hpp"
 // Reads a text file and outputs a string with everything in the text file
 std::string StutterShader::GetFileContents(const char* filename)
 {
@@ -66,20 +68,11 @@ StutterShader::StutterShader(const char* InVertexFile, const char* InFragmentFil
 
 StutterShader::StutterShader(const char* InShaderFile)
 {
-    auto Shaders = ParseShaderFile(InShaderFile);
-    std::string VertexSource= std::get<0>(Shaders);
-    std::string FragmentSource= std::get<1>(Shaders);
+    auto [VertexSource, FragmentSource] = ParseShaderFile(InShaderFile);
     CreateShaderProgram(VertexSource, FragmentSource);
-
-
-    // std::tuple<int, int> TupleInt{1, 2};
-    // const auto& [One, Two] = TupleInt;
-
-    // C++ version
-    std::cout << "IN FILE C++ version: " << _MSVC_LANG << '\n';
 }
 
-void StutterShader::Activate()
+void StutterShader::Activate() const
 {
     glUseProgram(ID);
 }
@@ -89,8 +82,42 @@ void StutterShader::Delete()
     glDeleteProgram(ID);
 }
 
+void StutterShader::SetUniform1I(const std::string& InName, int InInt1)
+{
+    STUTTER_GL_CALL(glUniform1i(GetUniformLocation(InName), InInt1))
+
+}
+
+void StutterShader::SetUniform4F(const std::string& InName, float InFloat1, float InFloat2, float InFloat3,
+                                 float InFloat4)
+{
+    STUTTER_GL_CALL(glUniform4f(GetUniformLocation(InName), InFloat1, InFloat2, InFloat3, InFloat4))
+}
+
+void StutterShader::SetUniformMat4(const std::string& InName, const glm::mat4& InMat)
+{
+    STUTTER_GL_CALL(glUniformMatrix4fv(GetUniformLocation(InName), 1, GL_FALSE, glm::value_ptr(InMat)))
+}
+
+int StutterShader::GetUniformLocation(const std::string& InName)
+{
+    if (UniformLocationsMap.find(InName) != UniformLocationsMap.end())
+    {
+        return UniformLocationsMap.at(InName);
+    }
+
+    STUTTER_GL_CALL(const int Location = glGetUniformLocation(ID, InName.c_str()))
+	UniformLocationsMap.try_emplace(InName, Location);
+	if (Location == -1)
+	{
+        std::cout << "Error can't find uniform" << '\n';
+	}
+    return Location;
+
+}
+
 void StutterShader::CreateShaderProgram(const std::string& InVertexShaderSource,
-    const std::string& InFragmentShaderSource)
+                                        const std::string& InFragmentShaderSource)
 {
     const char* VertexSource = InVertexShaderSource.c_str();
     const char* FragmentSource = InFragmentShaderSource.c_str();

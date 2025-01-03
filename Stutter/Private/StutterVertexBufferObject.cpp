@@ -1,5 +1,5 @@
-#include "../Public/StutterVertexBufferObject.h"
-#include "../Public/StutterMacros.h"
+#include "StutterVertexBufferObject.h"
+#include "StutterMacros.h"
 
 StutterVertexBufferObject::StutterVertexBufferObject(GLfloat* InVertices, GLsizeiptr InSize)
 {

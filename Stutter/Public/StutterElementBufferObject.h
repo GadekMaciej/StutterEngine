@@ -6,9 +6,10 @@ class StutterElementBufferObject
 public:
     StutterElementBufferObject(GLuint* InElements, GLsizeiptr InSize);
     
-    void Bind();
-    void Unbind();
+    void Bind() const;
+    void Unbind() const;
     void Delete();
 
     GLuint ID;
+    GLuint ElementCount;
 };
