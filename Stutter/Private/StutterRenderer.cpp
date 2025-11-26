@@ -16,6 +16,6 @@ void StutterRenderer::Draw(const StutterVertexArrayObject& InVertexArrayObject, 
     // Tell OpenGL which Shader Program we want to use
     InShader.Activate();
     InVertexArrayObject.Bind();
-    InElementBufferObject.Bind();
+    //InElementBufferObject.Bind();
     STUTTER_GL_CALL(glDrawElements(GL_TRIANGLES, InElementBufferObject.ElementCount, GL_UNSIGNED_INT, 0))
 }

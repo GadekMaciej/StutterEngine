@@ -5,6 +5,8 @@ VisualStudioVersion = 17.11.35222.181
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Stutter", "Stutter\Stutter.vcxproj", "{554ED142-23E3-40E6-8C2A-987B66789391}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "MultiThreadingPractice", "MultiThreadingPractice\MultiThreadingPractice.vcxproj", "{A1BB7150-5272-4641-96A3-80369E090804}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|x64 = Debug|x64
@@ -21,6 +23,14 @@ Global
 		{554ED142-23E3-40E6-8C2A-987B66789391}.Release|x64.Build.0 = Release|x64
 		{554ED142-23E3-40E6-8C2A-987B66789391}.Release|x86.ActiveCfg = Release|Win32
 		{554ED142-23E3-40E6-8C2A-987B66789391}.Release|x86.Build.0 = Release|Win32
+		{A1BB7150-5272-4641-96A3-80369E090804}.Debug|x64.ActiveCfg = Debug|x64
+		{A1BB7150-5272-4641-96A3-80369E090804}.Debug|x64.Build.0 = Debug|x64
+		{A1BB7150-5272-4641-96A3-80369E090804}.Debug|x86.ActiveCfg = Debug|Win32
+		{A1BB7150-5272-4641-96A3-80369E090804}.Debug|x86.Build.0 = Debug|Win32
+		{A1BB7150-5272-4641-96A3-80369E090804}.Release|x64.ActiveCfg = Release|x64
+		{A1BB7150-5272-4641-96A3-80369E090804}.Release|x64.Build.0 = Release|x64
+		{A1BB7150-5272-4641-96A3-80369E090804}.Release|x86.ActiveCfg = Release|Win32
+		{A1BB7150-5272-4641-96A3-80369E090804}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

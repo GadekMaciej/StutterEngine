@@ -28,9 +28,6 @@ namespace StutterGUI
 
     inline auto DearIMGUIRenderUIFunc = []()
         {
-            //ImGui::Begin("New IMGUI window");
-            //ImGui::Text("Some Text field");
-            //ImGui::End();
             ImGui::Render();
             ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
         };

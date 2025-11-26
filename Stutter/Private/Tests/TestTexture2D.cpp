@@ -17,19 +17,15 @@ namespace StutterTest
 			MainCamera(StutterConstants::Window::Width, StutterConstants::Window::Height, StutterConstants::Window::StartingCameraPosition)
 
 	{
-		/*StutterVertexArrayObject VAO1;*/
 		VAO.Bind();
-
-		//StutterVertexBufferObject VBO1(MiscIndices::VerticesPyramid, sizeof(MiscIndices::VerticesPyramid));
-		//StutterElementBufferObject EBO1(MiscIndices::IndicesPyramid, sizeof(MiscIndices::IndicesPyramid));
-
+		// this bind saves ebo to vao
+		EBO.Bind();
 		StutterVertexBufferLayout VertexBufferLayout;
 		VertexBufferLayout.Push<float>(3);
 		VertexBufferLayout.Push<float>(2);
 
 		VAO.LinkVertexBufferObject(VBO, VertexBufferLayout);
 		VAO.Unbind();
-		VBO.Unbind();
 		EBO.Unbind();
 
 		Texture.Bind(0);
@@ -37,6 +33,10 @@ namespace StutterTest
 
 	TestTexture2D::~TestTexture2D()
 	{
+		VAO.Delete();
+		VBO.Delete();
+		EBO.Delete();
+		DefaultShaderProgram.Delete();
 	}
 
 	void TestTexture2D::OnUpdate(float InDeltaTime, GLFWwindow* InWindow)
@@ -54,7 +54,6 @@ namespace StutterTest
 		DefaultShaderProgram.Activate();
 		DefaultShaderProgram.SetUniform1I("U_Texture", 0);
 		MainCamera.Matrix(45.f, 0.1f, 100.0f, DefaultShaderProgram, "CameraMatrix");
-
 		Renderer.Draw(VAO, EBO, DefaultShaderProgram);
 	}
 
